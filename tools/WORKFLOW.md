@@ -15,7 +15,7 @@
 - `pub.sh "说明"`：重建三页并 commit + push。
 
 ## 抓取（在 Chrome 的 YouTube 播放页，用 javascript 工具）
-YouTube 有 Trusted Types，不能 eval 文件，要把 `capture.js` 的函数内容直接贴进 javascript 工具执行。
+YouTube 有 Trusted Types，不能 eval 文件，要把 `capture.js` 整个文件内容贴进 javascript 工具执行（v2：`__kick(id,有无字幕)` 后台跑，`await __wait()` 轮询，`await __next()` 每次画 104 条字幕截图，`await __grid([秒…],4)` 截白板）。
 - 字幕：`__startJob(1.5)` 逐 1.5 秒取画面底部字幕，二值化后去重成 strips；用 `__showR(a,b)` 把一批 strips 画成覆盖层截图来读（每屏约 100 条，分 4 栏即可）。
 - 白板：`__boards(3)` 找出大面积白色的画面区间；用 `__grid([秒,...],4)` 一次截 12–16 张缩图来读。
 - 长时间的 await 会让工具超时：把任务放到后台跑，再用短调用（≤40 秒）轮询进度；视频若被卸载（duration=null）要重新播放后继续。
